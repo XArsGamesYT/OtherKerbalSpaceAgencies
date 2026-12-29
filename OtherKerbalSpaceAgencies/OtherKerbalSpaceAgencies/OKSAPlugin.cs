@@ -10,6 +10,11 @@ namespace OtherKerbalSpaceAgencies
 
         private AgencyWindow agencyWindow;
 
+        private AgencyMapManager agencyMapManager;
+
+
+        private bool showAgencyWindow = true;
+
         private void Start()
         {
             Debug.Log("[OKSA] Initializing space agencies...");
@@ -17,6 +22,9 @@ namespace OtherKerbalSpaceAgencies
             agencyManager = new AgencyManager();
             agencyAI = new AgencyAI();
             agencyWindow = new AgencyWindow(agencyManager);
+
+            agencyMapManager = new AgencyMapManager(agencyManager);
+            agencyMapManager.Initialize();
 
 
             foreach (AgencyData agency in agencyManager.Agencies)
@@ -37,16 +45,26 @@ namespace OtherKerbalSpaceAgencies
 
         private void OnGUI()
         {
-            if (agencyWindow != null)
+            // Do not display OKSA outside an active game.
+            if (!HighLogic.LoadedSceneIsGame ||
+                HighLogic.CurrentGame == null)
+            {
+                return;
+            }
+
+            // Toggle button.
+            if (GUI.Button(
+                new Rect(10, 10, 110, 30),
+                showAgencyWindow ? "Hide OKSA" : "Show OKSA"))
+            {
+                showAgencyWindow = !showAgencyWindow;
+            }
+
+            // Agency window.
+            if (showAgencyWindow && agencyWindow != null)
             {
                 agencyWindow.Draw();
             }
-        }
-
-
-        private void OnDestroy()
-        {
-            Debug.Log("[OKSA] Plugin shutting down.");
         }
     }
 }

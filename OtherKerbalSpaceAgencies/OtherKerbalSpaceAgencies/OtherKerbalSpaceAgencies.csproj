@@ -60,6 +60,7 @@
     <Compile Include="AgencyData.cs" />
     <Compile Include="AgencyManager.cs" />
     <Compile Include="AgencyWindow.cs" />
+    <Compile Include="AgencyMapManager.cs" />
     <Compile Include="OKSAPlugin.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
